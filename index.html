@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACB site prototype</title>
+<meta name="claude:search" content="An interactive website prototype for a creative studio called ACB. The big ACB letters flash through many fonts and colours, then settle in the top-left corner. Every click switches the whole site to a new look: typeface, colour palette and shape style change while the layout stays put. Like a shape-shifting or chameleon brand identity demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap">
+<style>
+:root{--bg:#14141A;--ink:#F6F4EF;--acc:#C8F560;--sup:#3A3A46;--on:#14141A;--f:'Syne';--w:800;--tt:none;--r:0px;color-scheme:only light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Inter',Arial,sans-serif;overflow-x:clip;cursor:pointer}
+body.ready{transition:background-color .2s,color .2s}
+h1,h2,h3,.logo,.big{font-family:var(--f),Georgia,serif;font-weight:var(--w);text-transform:var(--tt);line-height:1.05;margin:0}
+.band{padding-block:clamp(40px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(5vw,16px);transition:background-color .2s}
+.logo{font-size:30px;letter-spacing:-.01em;opacity:0}
+.logo.on{opacity:1}
+nav ul{display:flex;gap:clamp(12px,3vw,36px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:12px 0;display:inline-block}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:min(78vh,760px)}
+.hero h1{font-size:clamp(44px,7vw,100px)}
+.hero p{font-size:clamp(17px,1.6vw,21px);max-width:34em;margin:28px 0 36px}
+.btn{font:600 16px 'Inter',Arial,sans-serif;background:var(--acc);color:var(--on);border:0;border-radius:var(--r);padding:16px 26px;min-height:48px;cursor:pointer;transition:background-color .2s,color .2s}
+.art{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,22px);aspect-ratio:1}
+.s{background:var(--acc);transition:background-color .2s,border-radius .3s,transform .3s}
+.s:nth-child(3n+2){background:var(--sup)}
+.s:nth-child(4n){background:var(--ink)}
+[data-shape=round] .s{border-radius:50%}
+[data-shape=arch] .s{border-radius:999px 999px 6px 6px}
+[data-shape=hard] .s{box-shadow:8px 8px 0 var(--ink)}
+[data-shape=hard] .s:nth-child(4n){box-shadow:8px 8px 0 var(--acc)}
+[data-shape=diamond] .s{transform:rotate(45deg) scale(.72)}
+[data-shape=pill] .s{border-radius:999px;transform:rotate(-30deg) scaleY(.5)}
+[data-shape=tri] .s{clip-path:polygon(50% 0,100% 100%,0 100%)}
+[data-shape=tri] .s:nth-child(even){clip-path:polygon(0 0,100% 0,50% 100%)}
+[data-shape=blob] .s{border-radius:62% 38% 55% 45%/48% 60% 40% 52%}
+[data-shape=blob] .s:nth-child(even){border-radius:40% 60% 35% 65%/60% 40% 60% 40%}
+[data-shape=bar] .s{transform:scaleY(.38)}
+[data-shape=grid] .s{border-radius:6px}
+
+h2{font-size:clamp(34px,4.6vw,60px);margin-bottom:clamp(24px,4vw,48px)}
+.label{font-weight:600;font-size:15px;margin:0 0 14px;color:var(--acc)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:var(--sup);border-radius:var(--r);padding:28px;transition:background-color .2s}
+[data-shape=hard] .card{box-shadow:8px 8px 0 var(--ink)}
+.card h3{font-size:28px;margin-bottom:12px}
+.card p{margin:0}
+.alt{background:var(--sup);transition:background-color .2s}
+.alt .card{background:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.num{width:64px;height:64px;display:grid;place-items:center;background:var(--acc);color:var(--on);font-family:var(--f),Georgia,serif;font-weight:var(--w);font-size:30px;border-radius:var(--r);margin-bottom:18px}
+[data-shape=round] .num,[data-shape=blob] .num{border-radius:50%}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.tile{aspect-ratio:4/5;background:var(--acc);border-radius:var(--r);display:flex;align-items:flex-end;padding:16px;color:var(--on);font-size:14px;font-weight:600}
+[data-shape=arch] .tile{border-radius:999px 999px 6px 6px}
+.small{font-size:14px;opacity:.8;margin-top:16px}
+.big{font-size:clamp(40px,7vw,96px);max-width:14ch}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;padding:24px max(5vw,16px);border-top:2px solid var(--sup)}
+
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--bg)}
+#intro.fade{background:transparent;pointer-events:none;transition:background-color .5s}
+#mark{font-size:clamp(120px,30vw,420px);transform-origin:0 0;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+#chip{position:fixed;right:12px;bottom:12px;z-index:6;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:8px 12px;border-radius:999px;pointer-events:none;transition:background-color .2s,color .2s}
+
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.art{max-width:420px}nav ul{gap:14px;flex-wrap:nowrap;overflow-x:auto}nav li{flex:none}nav a{font-size:14px}.logo{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-shape="bar">
+
+<div id="intro"><h1 id="mark" class="logo on" aria-hidden="true">ACB</h1></div>
+
+<nav>
+  <a href="#top" class="logo" id="logo" aria-label="ACB, back to top">ACB</a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">How we work</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="top">
+  <section class="band"><div class="wrap hero">
+    <div>
+      <h1>Any look.<br>Made fast.</h1>
+      <p>ACB is an AI creative studio. Campaigns, product visuals, social content and characters, in whatever style your brand needs. Built by people who made award-winning CG for games, film and marketing.</p>
+      <button class="btn" type="button" id="cta">Book a 20-minute call</button>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="s"></div><div class="s"></div><div class="s"></div>
+      <div class="s"></div><div class="s"></div><div class="s"></div>
+      <div class="s"></div><div class="s"></div><div class="s"></div>
+    </div>
+  </div></section>
+
+  <section class="band alt" id="services"><div class="wrap">
+    <p class="label">What we make</p>
+    <h2>Four things, made fast</h2>
+    <div class="cards">
+      <div class="card"><h3>Campaigns</h3><p>Key visuals, stills and short film for launches and seasons.</p></div>
+      <div class="card"><h3>Product visuals</h3><p>Your exact product, in any setting, without a photo shoot.</p></div>
+      <div class="card"><h3>Social content</h3><p>A steady flow of posts and short videos for your channels.</p></div>
+      <div class="card"><h3>Characters</h3><p>Mascots and characters that look the same every time.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band" id="how"><div class="wrap">
+    <p class="label">How we work</p>
+    <h2>Fast, consistent, on brand</h2>
+    <div class="steps">
+      <div><div class="num">1</div><h3>We listen</h3><p>20 minutes on what you need and what slows you down.</p></div>
+      <div><div class="num">2</div><h3>A plan in 48 hours</h3><p>What we'd make, how fast, and what it costs.</p></div>
+      <div><div class="num">3</div><h3>First visuals in days</h3><p>Then one consistent look across everything. We handle tool licences, rights and AI labelling.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band alt" id="work"><div class="wrap">
+    <p class="label">Our team's work</p>
+    <h2>Made by the artists we work with</h2>
+    <div class="tiles">
+      <div class="tile">Artist name · piece</div><div class="tile">Artist name · piece</div><div class="tile">Artist name · piece</div>
+      <div class="tile">Artist name · piece</div><div class="tile">Artist name · piece</div><div class="tile">Artist name · piece</div>
+    </div>
+    <p class="small">Placeholder tiles. Real work goes here, credited to each artist.</p>
+  </div></section>
+
+  <section class="band" id="contact"><div class="wrap">
+    <p class="label">Contact</p>
+    <p class="big">Tell us what you need to make.</p>
+    <p class="small">Prototype: contact details to come.</p>
+  </div></section>
+</main>
+
+<footer><span>ACB · A Creative Bureau</span><span id="count"></span></footer>
+<div id="chip">Click anywhere for a new look</div>
+
+<script>
+{
+  const L=[
+    {f:"'Syne'",w:800,bg:'#14141A',ink:'#F6F4EF',acc:'#C8F560',sup:'#2E2E38',on:'#14141A',shape:'bar',r:'0px'},
+    {f:"'Space Grotesk'",w:700,bg:'#F2EFE8',ink:'#14141A',acc:'#B8320F',sup:'#E2DBCC',on:'#FFFFFF',shape:'grid',r:'4px'},
+    {f:"'EB Garamond'",w:600,bg:'#133B2C',ink:'#F3EBDD',acc:'#D9B45A',sup:'#1E5039',on:'#133B2C',shape:'arch',r:'14px'},
+    {f:"'Oswald'",w:600,tt:'uppercase',bg:'#FF5FA2',ink:'#14141A',acc:'#FFF8F0',sup:'#FF8DBE',on:'#14141A',shape:'hard',r:'0px'},
+    {f:"'Fredoka'",w:600,bg:'#ECE6FF',ink:'#1E1A3A',acc:'#5B3FD9',sup:'#D8CEFF',on:'#FFFFFF',shape:'round',r:'32px'},
+    {f:"'Playfair Display'",w:800,bg:'#0E2A47',ink:'#F4F1EA',acc:'#FF8A5B',sup:'#1B4069',on:'#0E2A47',shape:'diamond',r:'2px'},
+    {f:"'Archivo Black'",w:400,bg:'#FFE600',ink:'#111111',acc:'#0047FF',sup:'#FFF27A',on:'#FFFFFF',shape:'pill',r:'999px'},
+    {f:"'Fraunces'",w:700,bg:'#F7D9C4',ink:'#3A1F12',acc:'#C2361B',sup:'#EFC4A6',on:'#FFFFFF',shape:'blob',r:'24px'},
+    {f:"'DM Serif Display'",w:400,bg:'#1A1A1A',ink:'#EDEDED',acc:'#FF3B30',sup:'#2C2C2C',on:'#1A1A1A',shape:'tri',r:'0px'},
+    {f:"'Rubik Mono One'",w:400,tt:'uppercase',bg:'#3FD0C9',ink:'#0B1E1E',acc:'#FF5A36',sup:'#7FE2DC',on:'#0B1E1E',shape:'hard',r:'0px'},
+    {f:"'Unbounded'",w:800,bg:'#2B2BFF',ink:'#FFFFFF',acc:'#FFD60A',sup:'#4646FF',on:'#111111',shape:'round',r:'20px'},
+    {f:"'Instrument Serif'",w:400,bg:'#FFFFFF',ink:'#111111',acc:'#FF4D00',sup:'#F1F1F1',on:'#111111',shape:'arch',r:'10px'}
+  ];
+  const root=document.documentElement.style, body=document.body;
+  const count=document.getElementById('count'), intro=document.getElementById('intro');
+  const mark=document.getElementById('mark'), logo=document.getElementById('logo');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur=0, introDone=false, timer=null;
+
+  function apply(k){
+    const t=L[k];
+    root.setProperty('--f',t.f); root.setProperty('--w',t.w); root.setProperty('--tt',t.tt||'none');
+    root.setProperty('--bg',t.bg); root.setProperty('--ink',t.ink); root.setProperty('--acc',t.acc);
+    root.setProperty('--sup',t.sup); root.setProperty('--on',t.on); root.setProperty('--r',t.r);
+    body.dataset.shape=t.shape;
+    count.textContent='Look '+(k+1)+' of '+L.length;
+  }
+  function next(){
+    let k; do{k=Math.floor(Math.random()*L.length)}while(k===cur);
+    cur=k; apply(cur);
+  }
+  function finish(){
+    if(introDone) return;
+    introDone=true; clearInterval(timer);
+    if(reduce){intro.remove(); logo.classList.add('on'); body.classList.add('ready'); return;}
+    const a=mark.getBoundingClientRect(), b=logo.getBoundingClientRect();
+    const s=b.height/a.height;
+    mark.style.transform='translate('+(b.left-a.left)+'px,'+(b.top-a.top)+'px) scale('+s+')';
+    intro.classList.add('fade');
+    setTimeout(()=>{logo.classList.add('on'); intro.remove(); body.classList.add('ready');},850);
+  }
+
+  apply(0);
+  if(reduce){ finish(); }
+  else{
+    let n=0;
+    timer=setInterval(()=>{ next(); if(++n>=16) finish(); },150);
+  }
+
+  document.addEventListener('click',e=>{
+    if(!introDone){ finish(); return; }
+    next();
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key===' ' && e.target===body){ e.preventDefault(); if(introDone) next(); else finish(); }
+  });
+}
+</script>
+</body>
+</html>
