@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ACB site prototype</title>
-<meta name="claude:search" content="An interactive website prototype for a creative studio called ACB. The big ACB letters flash through many fonts and colours, then settle in the top-left corner. Every click switches the whole site to a new look: typeface, colour palette and shape style change while the layout stays put. Like a shape-shifting or chameleon brand identity demo.">
+<meta name="claude:search" content="An interactive website prototype for a creative studio called ACB. The big ACB letters flash through many fonts and colours, spell out A Creative Bureau, then settle in the top-left corner. Every click switches the whole site to a new look: typeface, colour palette and shape style change while the layout stays put. Like a shape-shifting or chameleon brand identity demo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
@@ -79,7 +79,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-s
 
 #intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--bg)}
 #intro.fade{background:transparent;pointer-events:none;transition:background-color .5s}
-#mark{font-size:clamp(120px,30vw,420px);transform-origin:0 0;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+#mark{font-size:clamp(120px,30vw,420px);white-space:nowrap;transform-origin:0 0;transition:transform .8s cubic-bezier(.7,0,.2,1),font-size .45s ease}
+#mark .x{display:none}
+#mark .x.show{display:inline}
+#mark.measure .x{display:inline;visibility:hidden}
 #chip{position:fixed;right:12px;bottom:12px;z-index:6;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:8px 12px;border-radius:999px;pointer-events:none;transition:background-color .2s,color .2s}
 
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.art{max-width:420px}nav ul{gap:14px;flex-wrap:nowrap;overflow-x:auto}nav li{flex:none}nav a{font-size:14px}.logo{font-size:24px}}
@@ -88,7 +91,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-s
 </head>
 <body data-shape="bar">
 
-<div id="intro"><h1 id="mark" class="logo on" aria-hidden="true">ACB</h1></div>
+<div id="intro"><h1 id="mark" class="logo on" aria-hidden="true"></h1></div>
 
 <nav>
   <a href="#top" class="logo" id="logo" aria-label="ACB, back to top">ACB</a>
@@ -175,7 +178,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-s
   const count=document.getElementById('count'), intro=document.getElementById('intro');
   const mark=document.getElementById('mark'), logo=document.getElementById('logo');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur=0, introDone=false, timer=null;
+  let cur=0, introDone=false;
+  const full='A CREATIVE BUREAU', keep=[0,2,11];
+  mark.innerHTML=[...full].map((c,i)=>keep.includes(i)?'<span>'+c+'</span>':'<span class="x">'+(c===' '?'&nbsp;':c)+'</span>').join('');
+  const xs=[...mark.querySelectorAll('.x')];
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
   function apply(k){
     const t=L[k];
@@ -191,7 +198,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-s
   }
   function finish(){
     if(introDone) return;
-    introDone=true; clearInterval(timer);
+    introDone=true;
+    xs.forEach(c=>c.classList.remove('show'));
     if(reduce){intro.remove(); logo.classList.add('on'); body.classList.add('ready'); return;}
     const a=mark.getBoundingClientRect(), b=logo.getBoundingClientRect();
     const s=b.height/a.height;
@@ -203,8 +211,19 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-s
   apply(0);
   if(reduce){ finish(); }
   else{
-    let n=0;
-    timer=setInterval(()=>{ next(); if(++n>=16) finish(); },150);
+    (async()=>{
+      for(let n=0;n<16;n++){ if(introDone) return; next(); await sleep(150); }
+      if(introDone) return;
+      const size=parseFloat(getComputedStyle(mark).fontSize);
+      mark.classList.add('measure'); const w=mark.getBoundingClientRect().width; mark.classList.remove('measure');
+      mark.style.fontSize=Math.min(size,size*innerWidth*0.88/w)+'px';
+      await sleep(450);
+      for(const c of xs){ if(introDone) return; c.classList.add('show'); await sleep(65); }
+      await sleep(1100);
+      for(const c of [...xs].reverse()){ if(introDone) return; c.classList.remove('show'); await sleep(25); }
+      await sleep(200);
+      finish();
+    })();
   }
 
   document.addEventListener('click',e=>{
